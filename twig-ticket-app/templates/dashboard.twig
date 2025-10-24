@@ -1,0 +1,11 @@
+{% extends "layout.twig" %}
+{% block title %}Dashboard — TicketApp{% endblock %}
+{% block content %}
+  <h2>Dashboard</h2>
+  <div class="grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card"><h3>Total Tickets</h3><p class="stat">{{ stats.total }}</p></div>
+    <div class="card"><h3>Open</h3><p class="stat">{{ stats.open }}</p></div>
+    <div class="card"><h3>Resolved</h3><p class="stat">{{ stats.closed }}</p></div>
+  </div>
+  <p><a class="btn" href="/tickets">Go to Tickets</a></p>
+{% endblock %}

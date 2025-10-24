@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}TicketApp — EMIRATE{% endblock %}</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header-inner container">
+      <div class="brand"><a href="/">TicketApp — EMIRATE</a></div>
+      <nav aria-label="Main">
+        {% if session %}
+          <a href="/dashboard">Dashboard</a> | <a href="/tickets">Tickets</a> | <a href="/logout">Logout</a>
+        {% else %}
+          <a href="/auth/login">Login</a> | <a href="/auth/signup">Get Started</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner container">
+      <div>© {{ "now"|date("Y") }} TicketApp — EMIRATE</div>
+      <div>Accessible • Responsive</div>
+    </div>
+  </footer>
+</body>
+</html>

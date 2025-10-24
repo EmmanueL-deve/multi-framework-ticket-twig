@@ -1,0 +1,21 @@
+{% extends "layout.twig" %}
+{% block title %}Home — TicketApp{% endblock %}
+{% block content %}
+  <section class="hero" role="region" aria-label="Hero">
+    <div class="decor-circle circle-1" aria-hidden="true"></div>
+    <div class="decor-circle circle-2" aria-hidden="true"></div>
+    <h1>TicketApp — Manage your tasks with ease</h1>
+    <p>Simple, responsive ticket management. Create, track, and resolve issues quickly.</p>
+    <div class="cta">
+      <a class="btn" href="/auth/signup">Get Started</a>
+      <a class="btn btn-ghost" href="/auth/login">Login</a>
+    </div>
+    <div class="wave">{% include 'wave-hero.svg' %}</div>
+  </section>
+
+  <section class="grid">
+    <div class="card"><h3>Fast</h3><p>Built for speed and simplicity.</p></div>
+    <div class="card"><h3>Accessible</h3><p>Keyboard friendly, good contrast.</p></div>
+    <div class="card"><h3>Consistent</h3><p>Same UI across pages.</p></div>
+  </section>
+{% endblock %}

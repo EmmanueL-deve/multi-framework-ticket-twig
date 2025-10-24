@@ -1,0 +1,22 @@
+{% extends "layout.twig" %}
+{% block title %}Login — TicketApp{% endblock %}
+{% block content %}
+  <section style="max-width:480px;margin:0 auto">
+    <h2>Login</h2>
+    {% if error %}<div class="alert" role="alert">{{ error }}</div>{% endif %}
+    <form method="post" action="/auth/login">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input id="email" name="email" value="{{ old.email|default('test@emirate.com') }}" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" type="submit">Login</button>
+        <a class="btn btn-ghost" href="/">Back</a>
+      </div>
+    </form>
+  </section>
+{% endblock %}

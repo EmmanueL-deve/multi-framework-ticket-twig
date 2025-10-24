@@ -1,0 +1,60 @@
+{% extends "layout.twig" %}
+{% block title %}Tickets — TicketApp{% endblock %}
+{% block content %}
+  <h2>Tickets</h2>
+  {% if flash %}<div class="alert" role="alert">{{ flash }}</div>{% endif %}
+  <div style="display:flex;gap:8px">
+    <a class="btn" href="/tickets/new">New Ticket</a>
+  </div>
+  {% if form_errors %}
+    <div class="alert" role="alert">Please fix the errors below.</div>
+  {% endif %}
+  {% if ticket_form %}
+    <form method="post" action="{{ ticket_form.action }}" class="card" style="margin-top:12px">
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input id="title" name="title" value="{{ ticket_form.title|default('') }}" required aria-describedby="error-title">
+        {% if form_errors.title %}<small id="error-title" role="alert" style="color:red">{{ form_errors.title }}</small>{% endif %}
+      </div>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea id="description" name="description">{{ ticket_form.description|default('') }}</textarea>
+      </div>
+      <div class="form-group">
+        <label for="status">Status</label>
+        <select id="status" name="status" required aria-describedby="error-status">
+          <option value="open" {% if ticket_form.status=='open' %}selected{% endif %}>open</option>
+          <option value="in_progress" {% if ticket_form.status=='in_progress' %}selected{% endif %}>in_progress</option>
+          <option value="closed" {% if ticket_form.status=='closed' %}selected{% endif %}>closed</option>
+        </select>
+        {% if form_errors.status %}<small id="error-status" role="alert" style="color:red">{{ form_errors.status }}</small>{% endif %}
+      </div>
+      <div style="display:flex;gap:8px;margin-top:8px">
+        <button class="btn" type="submit">Save</button>
+        <a class="btn btn-ghost" href="/tickets">Cancel</a>
+      </div>
+    </form>
+  {% endif %}
+
+  <div class="grid" style="margin-top:12px">
+    {% for t in tickets %}
+      <article class="card" aria-labelledby="t-{{ t.id }}">
+        <h3 id="t-{{ t.id }}">{{ t.title }}</h3>
+        <p>{{ t.description }}</p>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px">
+          <span class="status-tag status-{{ t.status }}">{{ t.status }}</span>
+          <small>Priority: {{ t.priority|default('medium') }}</small>
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px">
+          <a class="btn" href="/tickets/edit/{{ t.id }}">Edit</a>
+          <form method="post" action="/tickets/delete" onsubmit="return confirm('Delete this ticket?');" style="display:inline">
+            <input type="hidden" name="id" value="{{ t.id }}">
+            <button class="btn btn-ghost" type="submit">Delete</button>
+          </form>
+        </div>
+      </article>
+    {% else %}
+      <div class="card">No tickets yet</div>
+    {% endfor %}
+  </div>
+{% endblock %}

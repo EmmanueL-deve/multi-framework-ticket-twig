@@ -1,0 +1,26 @@
+[
+  {
+    "id": "t1",
+    "title": "Complete Zapier Setup",
+    "description": "Test email trigger",
+    "status": "open",
+    "priority": "high",
+    "createdAt": 1710000000000
+  },
+  {
+    "id": "t2",
+    "title": "Record Loom Proof",
+    "description": "Video explanation",
+    "status": "in_progress",
+    "priority": "medium",
+    "createdAt": 1710000001000
+  },
+  {
+    "id": "t3",
+    "title": "Refine Notion Layout",
+    "description": "Review formatting",
+    "status": "closed",
+    "priority": "high",
+    "createdAt": 1710000002000
+  }
+]
